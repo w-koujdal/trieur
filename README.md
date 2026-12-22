@@ -56,16 +56,16 @@ Licence MIT.
 ## Confidentialité
 
 - Tout est analysé sur le téléphone (ML Kit, modèles embarqués dans l'APK).
-- **Aucune permission Internet** : ML Kit l'ajoute pour envoyer des statistiques à Google, elle est
-  retirée explicitement (`tools:node="remove"` dans `AndroidManifest.xml`). Vérifiable avec
-  `adb shell dumpsys package com.trieur.screenshots`.
+- **Rien ne part sur Internet** : la permission réseau ne sert qu'entre tes appareils du même Wi-Fi.
+  L'envoi de statistiques de ML Kit à Google est retiré explicitement (`tools:node="remove"` dans
+  `AndroidManifest.xml`).
 - Les images ne sont jamais modifiées. La corbeille passe par la confirmation d'Android
   (`MediaStore.createTrashRequest`) et reste récupérable 30 jours.
 - Permissions : lecture des images (accès partiel accepté) et redémarrage (pour la tâche périodique).
 
 ## Installer
 
-Pas de Play Store (le compte développeur est payant). L'APK se compile gratuitement :
+L'APK se compile gratuitement (pour Google Play : `.\gradlew.bat bundlePlay`, sans « accès à tous les fichiers ») :
 
 ```powershell
 # JDK : celui d'Android Studio suffit

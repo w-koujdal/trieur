@@ -9,14 +9,14 @@ plugins {
 
 android {
     namespace = "com.trieur.screenshots"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.trieur.screenshots"
         minSdk = 29
-        targetSdk = 35
-        versionCode = 3
-        versionName = "1.2"
+        targetSdk = 36
+        versionCode = 4
+        versionName = "1.3"
 
         // L'OCR embarque ~10 Mo de code natif par architecture. Seuls les téléphones ARM 64 bits
         // sont visés (dont le Galaxy S24) : sans ce filtre, x86, x86_64 et armeabi-v7a
@@ -54,6 +54,10 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = releaseSigning
+        }
+        // Google Play (bundlePlay) : la release, moins une permission (src/play/AndroidManifest.xml).
+        create("play") {
+            initWith(getByName("release"))
         }
     }
 

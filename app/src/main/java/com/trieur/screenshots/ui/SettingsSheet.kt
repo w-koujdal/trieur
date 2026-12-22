@@ -105,6 +105,7 @@ fun SettingsSheet(
     val allFiles = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (PdfSource.hasAllFiles()) onAddPdfTree(downloadTree)
     }
+    val canAskAllFiles = remember(context) { PdfSource.canAskAllFiles(context) }
     val version = remember(context) {
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "?"
     }
@@ -134,7 +135,7 @@ fun SettingsSheet(
                 modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 12.dp),
             )
             Text(
-                tr("Android ne donne pas accès aux documents avec la permission photos : choisis les dossiers à lire (ex. Download, Documents). Tous les fichiers sont cherchables par leur nom ; le texte des PDF (5 premières pages), Word, texte et tableurs est lu aussi.", "Android doesn't give access to documents with the photos permission: choose the folders to read (e.g. Download, Documents). Every file is searchable by name; the text of PDFs (first 5 pages), Word, text and spreadsheet files is read too."),
+                tr("Android ne donne pas accès aux documents avec la permission photos : choisis les dossiers à lire (ex. Documents, ou un sous-dossier de Download). Tous les fichiers sont cherchables par leur nom ; le texte des PDF (5 premières pages), Word, texte et tableurs est lu aussi.", "Android doesn't give access to documents with the photos permission: choose the folders to read (e.g. Documents, or a subfolder of Download). Every file is searchable by name; the text of PDFs (first 5 pages), Word, text and spreadsheet files is read too."),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
             )
@@ -160,7 +161,7 @@ fun SettingsSheet(
                 onClick = { pickFolder.launch(null) },
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
             ) { Text(tr("Ajouter un dossier", "Add a folder")) }
-            if (downloadTree !in pdfTrees && android.os.Build.VERSION.SDK_INT >= 30) {
+            if (downloadTree !in pdfTrees && canAskAllFiles) {
                 OutlinedButton(
                     onClick = {
                         if (PdfSource.hasAllFiles()) onAddPdfTree(downloadTree)

@@ -89,6 +89,12 @@ object PdfSource {
         return out
     }
 
+    /** Cette version peut demander « accès à tous les fichiers » (pas celle de Google Play). */
+    fun canAskAllFiles(context: Context): Boolean =
+        android.os.Build.VERSION.SDK_INT >= 30 &&
+            context.packageManager.getPackageInfo(context.packageName, android.content.pm.PackageManager.GET_PERMISSIONS)
+                .requestedPermissions.orEmpty().contains(android.Manifest.permission.MANAGE_EXTERNAL_STORAGE)
+
     /** « Accès à tous les fichiers » accordé (Android 11+). */
     fun hasAllFiles(): Boolean =
         android.os.Build.VERSION.SDK_INT >= 30 && android.os.Environment.isExternalStorageManager()
