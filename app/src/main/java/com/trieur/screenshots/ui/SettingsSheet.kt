@@ -194,6 +194,16 @@ fun SettingsSheet(
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
                 )
             }
+            OutlinedButton(
+                onClick = {
+                    start(
+                        context,
+                        Intent(Intent.ACTION_VIEW, Uri.parse("https://w-koujdal.github.io/trieur/confidentialite.html")),
+                        tr("ouvrir ce lien", "open this link"),
+                    )
+                },
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+            ) { Text(tr("Politique de confidentialité", "Privacy policy")) }
             Text(
                 "Trieur $version · " + tr("gratuit, sans pub, sans compte", "free, no ads, no account"),
                 style = MaterialTheme.typography.bodySmall,

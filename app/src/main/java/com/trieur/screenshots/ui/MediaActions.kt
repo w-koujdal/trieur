@@ -91,7 +91,7 @@ fun openDetected(context: Context, item: Detected) {
     }
 }
 
-private fun start(context: Context, intent: Intent, what: String) {
+internal fun start(context: Context, intent: Intent, what: String) {
     try {
         context.startActivity(intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
     } catch (e: ActivityNotFoundException) {

@@ -15,8 +15,8 @@ android {
         applicationId = "com.trieur.screenshots"
         minSdk = 29
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.3"
+        versionCode = 5
+        versionName = "1.3.1"
 
         // L'OCR embarque ~10 Mo de code natif par architecture. Seuls les téléphones ARM 64 bits
         // sont visés (dont le Galaxy S24) : sans ce filtre, x86, x86_64 et armeabi-v7a
